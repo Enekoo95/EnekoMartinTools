@@ -5,6 +5,16 @@
 #include "PCGSettings.h"
 #include "PCGPoissonDisk.generated.h"
 
+namespace PoissonDisk
+{
+	/**
+	 * Muestreo Poisson Disk 2D (Bridson). Radio y bounds en cm. Lo comparten el nodo PCG "Poisson Disk Sampler"
+	 * y la CityScene (arboles de los parques), asi que los arboles salen del mismo algoritmo que el nodo.
+	 */
+	ENEKOMARTINTOOLS_API bool Sample2D(const FBox2D& Bounds, double Radius, int32 MaxAttempts, int32 Seed,
+		TArray<FVector2D>& OutSamples, const TArray<FBox>* Exclusions = nullptr);
+}
+
 UCLASS(BlueprintType, ClassGroup = (Procedural))
 class ENEKOMARTINTOOLS_API UPCGPoissonDiskSettings : public UPCGSettings
 {
@@ -36,4 +46,4 @@ class FPCGPoissonDiskElement : public IPCGElement
 {
 protected:
 	virtual bool ExecuteInternal(FPCGContext* Context) const override;
-};
+};

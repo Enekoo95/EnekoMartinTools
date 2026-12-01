@@ -45,32 +45,33 @@ namespace
 		const int32 Hash = static_cast<int32>(HashCombine(GetTypeHash(P.Seed), GetTypeHash(X * 1000 + Y)));
 		return FRandomStream(Hash).FRand() < P.ParkChance;
 	}
+}
 
-	FCityLayoutParams Sanitized(FCityLayoutParams P)
-	{
-		P.BlocksX = FMath::Clamp(P.BlocksX, 1, 8);
-		P.BlocksY = FMath::Clamp(P.BlocksY, 1, 8);
-		P.StreetWidth = FMath::Max(P.StreetWidth, 200.f);
-		P.TargetLotSize = FMath::Max(P.TargetLotSize, 200.f);
-		P.MinBlockSize = FMath::Max(P.MinBlockSize, 200.f);
-		P.MaxBlockSize = FMath::Max(P.MaxBlockSize, P.MinBlockSize);
-		P.MinFootprint = FMath::Clamp(P.MinFootprint, 0.2f, 0.9f);
-		P.MaxFootprint = FMath::Clamp(P.MaxFootprint, P.MinFootprint, 0.9f);
-		P.MinBuildingHeight = FMath::Max(P.MinBuildingHeight, 100.f);
-		P.MaxBuildingHeight = FMath::Max(P.MaxBuildingHeight, P.MinBuildingHeight);
-		P.SurfaceHeight = FMath::Max(P.SurfaceHeight, 0.f);
-		P.BlockSizeNoiseScale = FMath::Clamp(P.BlockSizeNoiseScale, 0.01f, 2.f);
-		P.ParkNoiseScale = FMath::Clamp(P.ParkNoiseScale, 0.01f, 1.f);
-		P.HeightNoiseScale = FMath::Clamp(P.HeightNoiseScale, 0.01f, 1.f);
-		P.ParkThreshold = FMath::Clamp(P.ParkThreshold, 0.f, 1.f);
-		P.ParkChance = FMath::Clamp(P.ParkChance, 0.f, 1.f);
-		return P;
-	}
+FCityLayoutParams FCityLayoutBuilder::Sanitize(FCityLayoutParams P)
+{
+	using namespace CityLimits;
+	P.BlocksX = FMath::Clamp(P.BlocksX, MinBlocks, MaxBlocks);
+	P.BlocksY = FMath::Clamp(P.BlocksY, MinBlocks, MaxBlocks);
+	P.StreetWidth = FMath::Clamp(P.StreetWidth, MinStreetWidth, MaxStreetWidth);
+	P.TargetLotSize = FMath::Clamp(P.TargetLotSize, MinLotSize, MaxLotSize);
+	P.MinBlockSize = FMath::Clamp(P.MinBlockSize, MinBlockSizeLow, MinBlockSizeHigh);
+	P.MaxBlockSize = FMath::Clamp(P.MaxBlockSize, FMath::Max(P.MinBlockSize, MaxBlockSizeLow), MaxBlockSizeHigh);
+	P.MinFootprint = FMath::Clamp(P.MinFootprint, MinFootprint, MaxFootprint);
+	P.MaxFootprint = FMath::Clamp(P.MaxFootprint, P.MinFootprint, MaxFootprint);
+	P.MinBuildingHeight = FMath::Clamp(P.MinBuildingHeight, MinHeight, MaxHeight);
+	P.MaxBuildingHeight = FMath::Clamp(P.MaxBuildingHeight, P.MinBuildingHeight, MaxHeight);
+	P.SurfaceHeight = FMath::Clamp(P.SurfaceHeight, 0.f, MaxSurfaceHeight);
+	P.BlockSizeNoiseScale = FMath::Clamp(P.BlockSizeNoiseScale, MinNoise, MaxBlockNoise);
+	P.ParkNoiseScale = FMath::Clamp(P.ParkNoiseScale, MinNoise, MaxParkNoise);
+	P.HeightNoiseScale = FMath::Clamp(P.HeightNoiseScale, MinNoise, MaxHeightNoise);
+	P.ParkThreshold = FMath::Clamp(P.ParkThreshold, MinNoise, MaxParkThreshold);
+	P.ParkChance = FMath::Clamp(P.ParkChance, 0.f, 1.f);
+	return P;
 }
 
 FCityLayout FCityLayoutBuilder::Build(const FCityLayoutParams& InParams)
 {
-	const FCityLayoutParams P = Sanitized(InParams);
+	const FCityLayoutParams P = Sanitize(InParams);
 	FCityLayout Out;
 
 	TArray<float> ColSize, RowSize, ColStart, RowStart;
