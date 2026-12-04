@@ -3,7 +3,7 @@
 namespace
 {
 	constexpr float HeightNoiseCell = 500.f;
-	constexpr int32 MaxLotsPerAxis = 6;
+	constexpr int32 MaxLotsPerAxis = 10;
 
 	float Perlin01(const FCityLayoutParams& P, float X, float Y, float Scale)
 	{

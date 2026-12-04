@@ -9,26 +9,26 @@
 namespace CityLimits
 {
 	constexpr int32 MinBlocks = 1;
-	constexpr int32 MaxBlocks = 20;
+	constexpr int32 MaxBlocks = 40;
 	constexpr float MinStreetWidth = 200.f;
-	constexpr float MaxStreetWidth = 1000.f;
-	// Tamaño minimo de manzana (widget: 200-1500) y maximo (widget: 400-3000).
+	constexpr float MaxStreetWidth = 2000.f;
+	// Tamaño minimo de manzana (widget: 200-3000) y maximo (widget: 400-6000).
 	constexpr float MinBlockSizeLow = 200.f;
-	constexpr float MinBlockSizeHigh = 1500.f;
+	constexpr float MinBlockSizeHigh = 3000.f;
 	constexpr float MaxBlockSizeLow = 400.f;
-	constexpr float MaxBlockSizeHigh = 3000.f;
+	constexpr float MaxBlockSizeHigh = 6000.f;
 	constexpr float MinLotSize = 800.f;
-	constexpr float MaxLotSize = 1500.f;
+	constexpr float MaxLotSize = 3000.f;
 	constexpr float MinNoise = 0.01f;
-	constexpr float MaxBlockNoise = 2.f;
-	constexpr float MaxParkNoise = 1.f;
-	constexpr float MaxHeightNoise = 1.f;
+	constexpr float MaxBlockNoise = 4.f;
+	constexpr float MaxParkNoise = 2.f;
+	constexpr float MaxHeightNoise = 2.f;
 	constexpr float MaxParkThreshold = 1.f;
 	// Sin casilla en el widget:
 	constexpr float MinFootprint = 0.2f;
 	constexpr float MaxFootprint = 0.9f;
 	constexpr float MinHeight = 100.f;
-	constexpr float MaxHeight = 10000.f;
+	constexpr float MaxHeight = 20000.f;
 	constexpr float MaxSurfaceHeight = 200.f;
 }
 
@@ -37,22 +37,22 @@ struct ENEKOMARTINTOOLS_API FCityLayoutParams
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "1", ClampMax = "20"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "1", ClampMax = "40"))
 	int32 BlocksX = 6;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "1", ClampMax = "20"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "1", ClampMax = "40"))
 	int32 BlocksY = 6;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "200", ClampMax = "1000"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "200", ClampMax = "2000"))
 	float StreetWidth = 300.f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "200", ClampMax = "1500"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "200", ClampMax = "3000"))
 	float MinBlockSize = 600.f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "400", ClampMax = "3000"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "400", ClampMax = "6000"))
 	float MaxBlockSize = 1800.f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "800", ClampMax = "1500"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "800", ClampMax = "3000"))
 	float TargetLotSize = 1000.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "0.2", ClampMax = "0.9"))
@@ -61,10 +61,10 @@ struct ENEKOMARTINTOOLS_API FCityLayoutParams
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "0.2", ClampMax = "0.9"))
 	float MaxFootprint = 0.75f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "100", ClampMax = "10000"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "100", ClampMax = "20000"))
 	float MinBuildingHeight = 600.f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "100", ClampMax = "10000"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Layout", meta = (ClampMin = "100", ClampMax = "20000"))
 	float MaxBuildingHeight = 2000.f;
 
 	/** Altura de la acera: los edificios se colocan encima. Debe coincidir con SidewalkHeight del nodo Street Surfaces. */
@@ -74,16 +74,16 @@ struct ENEKOMARTINTOOLS_API FCityLayoutParams
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin")
 	bool bUsePerlinNoise = true;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "2"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "4"))
 	float BlockSizeNoiseScale = 0.6f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "1"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "2"))
 	float ParkNoiseScale = 0.35f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "1"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "2"))
 	float ParkThreshold = 0.2f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "1"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Perlin", meta = (ClampMin = "0.01", ClampMax = "2"))
 	float HeightNoiseScale = 0.2f;
 
 	/** Probabilidad de parque cuando no se usa Perlin. */
